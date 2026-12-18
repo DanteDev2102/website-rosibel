@@ -20,15 +20,15 @@ import Layout from '../layouts/Layout.astro';
         </ul>
       </div>
       <form id="contact" novalidate>
-        <p class="hint">Déjame tu nombre, correo o teléfono (al menos uno) y tu mensaje.</p>
         <label for="nombre">Nombre</label>
-        <input id="nombre" name="nombre" type="text" autocomplete="name" placeholder="Tu nombre" />
+        <input id="nombre" name="nombre" type="text" autocomplete="name" placeholder="Tu nombre" maxlength="80" />
         <label for="correo">Correo</label>
-        <input id="correo" name="correo" type="email" autocomplete="email" placeholder="tucorreo@ejemplo.com" />
+        <input id="correo" name="correo" type="email" autocomplete="email" placeholder="tucorreo@ejemplo.com" maxlength="254" />
         <label for="telefono">Teléfono</label>
-        <input id="telefono" name="telefono" type="tel" inputmode="tel" autocomplete="tel" placeholder="+58 412 0000000" />
+        <input id="telefono" name="telefono" type="tel" inputmode="tel" autocomplete="tel" placeholder="+58 412 0000000" maxlength="20" />
         <label for="msg">Mensaje</label>
-        <textarea id="msg" name="mensaje" rows="5" placeholder="Hola Rosi, me llamo..." required></textarea>
+        <textarea id="msg" name="mensaje" rows="5" placeholder="Hola Rosi, me llamo..." maxlength="1000" required></textarea>
+        <input class="hp" type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true" />
         <p id="error" class="error" role="alert" hidden></p>
         <button class="btn" type="submit">Enviar</button>
       </form>
@@ -39,19 +39,48 @@ import Layout from '../layouts/Layout.astro';
 <script>
   const form = document.getElementById('contact') as HTMLFormElement;
   const err = document.getElementById('error') as HTMLElement;
+  const btn = form.querySelector('button') as HTMLButtonElement;
+
+  // Elimina caracteres de control y etiquetas/símbolos peligrosos, y colapsa espacios.
+  const clean = (t: string, multiline = false) =>
+    t
+      .normalize('NFKC')
+      .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '')
+      .replace(/[<>]/g, '')
+      .replace(multiline ? /[ \t]{2,}/g : /\s+/g, ' ')
+      .trim();
+
+  const NAME_RE = /^[\p{L}][\p{L}\p{M}' .-]{1,79}$/u;
+  const EMAIL_RE = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/;
+  const PHONE_RE = /^\+?[0-9][0-9 ()-]{6,19}$/;
+
+  const fail = (m: string) => {
+    err.hidden = false;
+    err.textContent = m;
+    alert(m);
+  };
+
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    const v = (n: string) => (form.elements.namedItem(n) as HTMLInputElement).value.trim();
-    const nombre = v('nombre'), correo = v('correo'), telefono = v('telefono'), mensaje = v('mensaje');
-    let msg = '';
-    if (!nombre && !correo && !telefono) msg = 'Escribe al menos tu nombre, correo o teléfono.';
-    else if (correo && !/^\S+@\S+\.\S+$/.test(correo)) msg = 'El correo no parece válido.';
-    else if (!mensaje) msg = 'Escribe tu mensaje.';
-    err.hidden = !msg;
-    err.textContent = msg;
-    if (msg) return;
+    err.hidden = true;
+    const get = (n: string) => (form.elements.namedItem(n) as HTMLInputElement).value;
+    if (get('web')) return; // honeypot: los bots lo rellenan
+    const nombre = clean(get('nombre'));
+    const correo = clean(get('correo')).toLowerCase();
+    const telefono = clean(get('telefono'));
+    const mensaje = clean(get('mensaje'), true).slice(0, 1000);
+
+    if (!correo && !telefono) return fail('Debes escribir al menos tu correo o tu teléfono para poder responderte.');
+    if (nombre && !NAME_RE.test(nombre)) return fail('El nombre solo puede contener letras, espacios, puntos, apóstrofes y guiones.');
+    if (correo && !EMAIL_RE.test(correo)) return fail('El correo no es válido.');
+    if (telefono && (!PHONE_RE.test(telefono) || telefono.replace(/\D/g, '').length < 7)) return fail('El teléfono no es válido. Usa solo números, espacios, + ( ) y guiones.');
+    if (mensaje.length < 5) return fail('Escribe tu mensaje.');
+
+    btn.disabled = true;
+    setTimeout(() => (btn.disabled = false), 4000);
     const lines = [`Nombre: ${nombre || '-'}`, `Correo: ${correo || '-'}`, `Teléfono: ${telefono || '-'}`, '', mensaje];
-    window.location.href = `mailto:rosibelcordero60@gmail.com?subject=${encodeURIComponent('Contacto desde la web' + (nombre ? ' - ' + nombre : ''))}&body=${encodeURIComponent(lines.join('\n'))}`;
+    const subject = 'Contacto desde la web' + (nombre ? ' - ' + nombre : '');
+    window.location.href = `mailto:rosibelcordero60@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
   });
 </script>
 
@@ -89,8 +118,12 @@ import Layout from '../layouts/Layout.astro';
     border-radius: 12px;
     resize: vertical;
   }
-  .hint {
-    margin: 0;
+  .hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
   }
   .error {
     margin: 0;
