@@ -53,6 +53,24 @@ const cards = [
   </section>
 
   <section class="section">
+    <div class="container">
+      <div class="center">
+        <h2>Qué puedo hacer por ti</h2>
+        <p>Me gusta conocer a profundidad tu marca para que tus clientes puedan ver la esencia y el impacto de tus productos.</p>
+      </div>
+      <div class="cards">
+        {cards.map((c) => (
+          <a class="card" href={url('/servicios')}>
+            <img src={url(`/img/${c.img}`)} alt={c.t} loading="lazy" />
+            <strong>{c.t}</strong>
+            <small>{c.s}</small>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
     <div class="container pillars">
       {pillars.map((p) => (
         <article>
@@ -80,23 +98,6 @@ const cards = [
     </div>
   </section>
 
-  <section class="section">
-    <div class="container">
-      <div class="center">
-        <h2>Qué puedo hacer por ti</h2>
-        <p>Me gusta conocer a profundidad tu marca para que tus clientes puedan ver la esencia y el impacto de tus productos.</p>
-      </div>
-      <div class="cards">
-        {cards.map((c) => (
-          <a class="card" href={url('/servicios')}>
-            <img src={url(`/img/${c.img}`)} alt={c.t} loading="lazy" />
-            <strong>{c.t}</strong>
-            <small>{c.s}</small>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
 </Layout>
 
 <style>
