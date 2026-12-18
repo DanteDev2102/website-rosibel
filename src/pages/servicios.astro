@@ -48,6 +48,9 @@ const steps = [
   </section>
 
   <section class="section">
+    <div class="container">
+      <h2 class="method-title">Mi método de trabajo</h2>
+    </div>
     <div class="container grid">
       {items.map((i) => (
         <article>
@@ -61,6 +64,10 @@ const steps = [
 </Layout>
 
 <style>
+  .method-title {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
   .grid {
     display: grid;
     gap: 2.5rem 2rem;
