@@ -24,17 +24,6 @@ const steps = [
     <div class="crumb"><h1>Servicios</h1><small>Home / Servicios</small></div>
   </div>
 
-  <section class="section">
-    <div class="container grid">
-      {items.map((i) => (
-        <article>
-          <h3>{i.t}</h3>
-          <p>{i.d}</p>
-        </article>
-      ))}
-    </div>
-  </section>
-
   <section class="how">
     <div class="container">
       <div class="head">
@@ -54,6 +43,18 @@ const steps = [
       ))}
     </div>
   </section>
+
+  <section class="section">
+    <div class="container grid">
+      {items.map((i) => (
+        <article>
+          <h3>{i.t}</h3>
+          <p>{i.d}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
 </Layout>
 
 <style>
