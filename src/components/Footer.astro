@@ -1,24 +1,25 @@
 ---
+import { url } from '../utils/url';
 const services = ['Campañas publicitarias', 'Producción de Contenido', 'Dirección de Estrategia', 'Dirección de Operaciones Digitales'];
 ---
 
 <footer class="footer">
   <div class="container grid">
     <div>
-      <img src="/img/logo.png" alt="ROSI" height="36" width="120" />
+      <img src={url('/img/logo.png')} alt="ROSI" height="36" width="120" />
       <p>Crear es una parte intrínseca del ser humano.</p>
     </div>
     <div>
       <h3>Páginas</h3>
       <ul>
-        <li><a href="/conoceme">Conóceme</a></li>
-        <li><a href="/servicios">Servicios</a></li>
-        <li><a href="/contacto">Contactos</a></li>
+        <li><a href={url('/conoceme')}>Conóceme</a></li>
+        <li><a href={url('/servicios')}>Servicios</a></li>
+        <li><a href={url('/contacto')}>Contactos</a></li>
       </ul>
     </div>
     <div>
       <h3>Servicios</h3>
-      <ul>{services.map((s) => <li><a href="/servicios">{s}</a></li>)}</ul>
+      <ul>{services.map((s) => <li><a href={url('/servicios')}>{s}</a></li>)}</ul>
     </div>
     <div>
       <h3>Contacto</h3>

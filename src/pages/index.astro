@@ -1,4 +1,5 @@
 ---
+import { url } from '../utils/url';
 import Layout from '../layouts/Layout.astro';
 
 const pillars = [
@@ -20,9 +21,9 @@ const cards = [
       <div class="hero-text">
         <h1>Procesos Comerciales &amp; Marketing Digital</h1>
         <p>El mundo está lleno de productos y servicios, pero tú haces el cambio con la experiencia, calidad y sobre todo, <em><strong>la autenticidad.</strong></em></p>
-        <a class="btn" href="/servicios">Ver servicios <span class="arrow">→</span></a>
+        <a class="btn" href={url('/servicios')}>Ver servicios <span class="arrow">→</span></a>
       </div>
-      <img class="hero-img" src="/img/hero.png" alt="Rosibel Cordero" width="1121" height="622" />
+      <img class="hero-img" src={url('/img/hero.png')} alt="Rosibel Cordero" width="1121" height="622" />
     </div>
   </section>
 
@@ -32,7 +33,7 @@ const cards = [
         <article>
           <h3>{p.t}</h3>
           <p>{p.d}</p>
-          <a class="link-more" href="/servicios">Quiero saber más <span>→</span></a>
+          <a class="link-more" href={url('/servicios')}>Quiero saber más <span>→</span></a>
         </article>
       ))}
     </div>
@@ -50,7 +51,7 @@ const cards = [
         </div>
         <a class="btn" href="https://wa.me/584128633913">Hablemos ahora <span class="arrow">→</span></a>
       </div>
-      <img src="/img/rosi-peace.png" alt="Rosibel sonriendo" width="345" height="631" loading="lazy" />
+      <img src={url('/img/rosi-peace.png')} alt="Rosibel sonriendo" width="345" height="631" loading="lazy" />
     </div>
   </section>
 
@@ -62,8 +63,8 @@ const cards = [
       </div>
       <div class="cards">
         {cards.map((c) => (
-          <a class="card" href="/servicios">
-            <img src={`/img/${c.img}`} alt={c.t} loading="lazy" />
+          <a class="card" href={url('/servicios')}>
+            <img src={url(`/img/${c.img}`)} alt={c.t} loading="lazy" />
             <strong>{c.t}</strong>
             <small>{c.s}</small>
           </a>

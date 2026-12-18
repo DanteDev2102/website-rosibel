@@ -1,4 +1,5 @@
 ---
+import { url } from '../utils/url';
 import Layout from '../layouts/Layout.astro';
 
 const items = [
@@ -19,7 +20,7 @@ const steps = [
 
 <Layout title="Servicios | Rosibel Cordero">
   <div class="page-banner">
-    <img src="/img/banner-servicios.png" alt="" />
+    <img src={url('/img/banner-servicios.png')} alt="" />
     <div class="crumb"><h1>Servicios</h1><small>Home / Servicios</small></div>
   </div>
 
@@ -42,10 +43,10 @@ const steps = [
       </div>
       {steps.map((s, i) => (
         <div class={`step ${i % 2 ? 'flip' : ''}`}>
-          <img class="photo" src={`/img/${s.img}`} alt="" loading="lazy" />
+          <img class="photo" src={url(`/img/${s.img}`)} alt="" loading="lazy" />
           <div class="txt">
             <span class="num">{s.n}</span>
-            <img class="ico" src={`/img/${s.ico}`} alt="" loading="lazy" />
+            <img class="ico" src={url(`/img/${s.ico}`)} alt="" loading="lazy" />
             <h3>{s.t}</h3>
             <p>{s.d}</p>
           </div>
