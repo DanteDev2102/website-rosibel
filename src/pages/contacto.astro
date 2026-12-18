@@ -19,14 +19,41 @@ import Layout from '../layouts/Layout.astro';
           <li><a href="https://www.rosibelcordero.com">www.rosibelcordero.com</a></li>
         </ul>
       </div>
-      <form id="contact" action="mailto:rosibelcordero60@gmail.com" method="post" enctype="text/plain">
+      <form id="contact" novalidate>
+        <p class="hint">Déjame tu nombre, correo o teléfono (al menos uno) y tu mensaje.</p>
+        <label for="nombre">Nombre</label>
+        <input id="nombre" name="nombre" type="text" autocomplete="name" placeholder="Tu nombre" />
+        <label for="correo">Correo</label>
+        <input id="correo" name="correo" type="email" autocomplete="email" placeholder="tucorreo@ejemplo.com" />
+        <label for="telefono">Teléfono</label>
+        <input id="telefono" name="telefono" type="tel" inputmode="tel" autocomplete="tel" placeholder="+58 412 0000000" />
         <label for="msg">Mensaje</label>
-        <textarea id="msg" name="mensaje" rows="6" placeholder="Hola Rosi, me llamo..." required></textarea>
+        <textarea id="msg" name="mensaje" rows="5" placeholder="Hola Rosi, me llamo..." required></textarea>
+        <p id="error" class="error" role="alert" hidden></p>
         <button class="btn" type="submit">Enviar</button>
       </form>
     </div>
   </section>
 </Layout>
+
+<script>
+  const form = document.getElementById('contact') as HTMLFormElement;
+  const err = document.getElementById('error') as HTMLElement;
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const v = (n: string) => (form.elements.namedItem(n) as HTMLInputElement).value.trim();
+    const nombre = v('nombre'), correo = v('correo'), telefono = v('telefono'), mensaje = v('mensaje');
+    let msg = '';
+    if (!nombre && !correo && !telefono) msg = 'Escribe al menos tu nombre, correo o teléfono.';
+    else if (correo && !/^\S+@\S+\.\S+$/.test(correo)) msg = 'El correo no parece válido.';
+    else if (!mensaje) msg = 'Escribe tu mensaje.';
+    err.hidden = !msg;
+    err.textContent = msg;
+    if (msg) return;
+    const lines = [`Nombre: ${nombre || '-'}`, `Correo: ${correo || '-'}`, `Teléfono: ${telefono || '-'}`, '', mensaje];
+    window.location.href = `mailto:rosibelcordero60@gmail.com?subject=${encodeURIComponent('Contacto desde la web' + (nombre ? ' - ' + nombre : ''))}&body=${encodeURIComponent(lines.join('\n'))}`;
+  });
+</script>
 
 <style>
   .wrap {
@@ -52,13 +79,23 @@ import Layout from '../layouts/Layout.astro';
   label {
     font-weight: 600;
   }
+  input,
   textarea {
     width: 100%;
-    padding: 0.9rem;
+    min-height: 44px;
+    padding: 0.8rem 0.9rem;
     font: inherit;
     border: 1px solid #c9c9c9;
     border-radius: 12px;
     resize: vertical;
+  }
+  .hint {
+    margin: 0;
+  }
+  .error {
+    margin: 0;
+    color: #b42318;
+    font-weight: 600;
   }
   button {
     border: 0;
