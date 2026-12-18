@@ -10,7 +10,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 
 <header class="site-header">
   <div class="container bar">
-    <a href="/" class="logo" aria-label="Rosi - inicio"><img src="/img/logo.png" alt="ROSI" width="130" height="40" /></a>
+    <a href="/" class="logo" aria-label="Rosi - inicio"><img src="/img/logo.png" alt="ROSI" width="200" height="62" /></a>
     <button class="burger" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú">
       <span></span><span></span><span></span>
     </button>
@@ -31,10 +31,10 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
     display: flex;
     align-items: center;
     justify-content: space-between;
-    min-height: 72px;
+    min-height: 88px;
   }
   .logo img {
-    height: 40px;
+    height: clamp(48px, 7vw, 64px);
     width: auto;
     object-fit: contain;
   }
