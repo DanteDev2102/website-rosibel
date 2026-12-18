@@ -8,10 +8,10 @@ const pillars = [
   { t: 'Gestión', d: 'Un pack de contenido con la gestión diaria de tus redes sociales para que tengas tiempo para invertirlo en otras cosas.' },
 ];
 const cards = [
-  { img: 'card-ads.png', t: 'Campañas publicitarias', s: 'Marketing digital' },
-  { img: 'card-contenido.png', t: 'Producción de Contenido', s: 'Marketing digital' },
-  { img: 'card-marca.png', t: 'Dirección de Estrategia', s: 'Marketing digital' },
-  { img: 'card-operaciones.png', t: 'Dirección de Operaciones Digitales', s: 'Procesos comerciales' },
+  { img: 'card-ads.webp', t: 'Campañas publicitarias', s: 'Marketing digital' },
+  { img: 'card-contenido.webp', t: 'Producción de Contenido', s: 'Marketing digital' },
+  { img: 'card-marca.webp', t: 'Dirección de Estrategia', s: 'Marketing digital' },
+  { img: 'card-operaciones.webp', t: 'Dirección de Operaciones Digitales', s: 'Procesos comerciales' },
 ];
 ---
 
@@ -23,7 +23,7 @@ const cards = [
         <p>El mundo está lleno de productos y servicios, pero tú haces el cambio con la experiencia, calidad y sobre todo, <em><strong>la autenticidad.</strong></em></p>
         <a class="btn" href={url('/servicios')}>Ver servicios <span class="arrow">→</span></a>
       </div>
-      <img class="hero-img" src={url('/img/hero.png')} alt="Rosibel Cordero" width="1121" height="622" />
+      <img class="hero-img" src={url('/img/hero.webp')} alt="Rosibel Cordero" width="2000" height="1125" />
     </div>
   </section>
 
@@ -51,7 +51,7 @@ const cards = [
         </div>
         <a class="btn" href="https://wa.me/584128633913?text=Hola%20Rosi%2C%20quiero%20que%20agendemos%20una%20reuni%C3%B3n%20%F0%9F%93%86">Hablemos ahora <span class="arrow">→</span></a>
       </div>
-      <img src={url('/img/rosi-peace.png')} alt="Rosibel sonriendo" width="345" height="631" loading="lazy" />
+      <img src={url('/img/rosi-peace.webp')} alt="Rosibel sonriendo" width="1125" height="2000" loading="lazy" />
     </div>
   </section>
 
@@ -157,7 +157,7 @@ const cards = [
   }
   .card img {
     width: 100%;
-    aspect-ratio: 1;
+    aspect-ratio: 2000 / 1855;
     object-fit: cover;
   }
   .card small {
