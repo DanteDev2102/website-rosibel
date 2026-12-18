@@ -1,0 +1,81 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Conóceme | Rosibel Cordero">
+  <div class="page-banner">
+    <img src="/img/banner-conoceme.png" alt="" />
+    <div class="crumb"><h1>Conóceme</h1><small>Home / Conóceme</small></div>
+  </div>
+
+  <section class="section">
+    <blockquote class="container quote">
+      <p>“Sé curioso. Lee mucho. Prueba cosas nuevas. Lo que la gente llama inteligencia se reduce simplemente a curiosidad.”</p>
+      <cite>AARON SWARTZ</cite>
+    </blockquote>
+  </section>
+
+  <section class="section">
+    <div class="container rows">
+      <div class="row">
+        <div>
+          <h2>Como trabajo</h2>
+          <p>Me uno al equipo, a tus ideas y por supuesto al objetivo; utilizando sistemas de trabajo y adaptando las estrategias a tu publico objetivo, que directamente sea coherente con la personalidad y valores.</p>
+        </div>
+        <img src="/img/rosi-espejo.jpg" alt="Rosibel frente a un espejo" loading="lazy" />
+      </div>
+      <div class="row reverse">
+        <div>
+          <h2>Que me diferencia</h2>
+          <p>Nunca he pensado que el Marketing Digital esta alejado de la experiencia vivida del producto o servicio, cuando trabajamos reviso tus procesos para que sean alineados y uniendome a ideas de Marketing Offline para que al final, tengas una estrategia multicanal. Entre mas personas impactas, mejor sera el resultado.</p>
+        </div>
+        <img src="/img/rosi-grabando.jpg" alt="Rosibel grabando contenido" loading="lazy" />
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .quote {
+    max-width: 720px;
+    margin-inline: auto;
+    text-align: center;
+    padding: 2.5rem 1.5rem;
+    border: 10px solid var(--cream);
+    border-radius: 28px;
+  }
+  .quote p {
+    font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+    font-weight: 600;
+    color: var(--navy);
+  }
+  .quote cite {
+    font-style: normal;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+  }
+  .rows {
+    display: grid;
+    gap: 3rem;
+  }
+  .row {
+    display: grid;
+    gap: 1.5rem;
+    align-items: center;
+  }
+  .row img {
+    width: 100%;
+    max-height: 420px;
+    object-fit: cover;
+    border-radius: 12px;
+  }
+  @media (min-width: 768px) {
+    .row {
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+    }
+    .row.reverse > div {
+      order: 2;
+    }
+  }
+</style>

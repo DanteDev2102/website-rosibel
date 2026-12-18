@@ -1,0 +1,68 @@
+---
+const services = ['Campañas publicitarias', 'Producción de Contenido', 'Dirección de Estrategia', 'Dirección de Operaciones Digitales'];
+---
+
+<footer class="footer">
+  <div class="container grid">
+    <div>
+      <img src="/img/logo.png" alt="ROSI" height="36" width="120" />
+      <p>Crear es una parte intrínseca del ser humano.</p>
+    </div>
+    <div>
+      <h3>Páginas</h3>
+      <ul>
+        <li><a href="/conoceme">Conóceme</a></li>
+        <li><a href="/servicios">Servicios</a></li>
+        <li><a href="/contacto">Contactos</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Servicios</h3>
+      <ul>{services.map((s) => <li><a href="/servicios">{s}</a></li>)}</ul>
+    </div>
+    <div>
+      <h3>Contacto</h3>
+      <ul>
+        <li>Venezuela, Lara, Barquisimeto</li>
+        <li><a href="mailto:rosibelcordero60@gmail.com">rosibelcordero60@gmail.com</a></li>
+        <li><a href="https://wa.me/584128633913">+58 (412) 863 39 13</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="copy container">Copyright © Rosibel Cordero &amp; Jose Acosta</p>
+</footer>
+
+<style>
+  .footer {
+    border-top: 1px solid #e5e5e5;
+    padding-block: 3rem 1.5rem;
+    font-size: 0.9rem;
+  }
+  .grid {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  }
+  h3 {
+    font-size: 0.95rem;
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.5rem;
+  }
+  a {
+    text-decoration: none;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+  .copy {
+    margin: 2rem auto 0;
+    padding-top: 1.5rem;
+    border-top: 1px solid #e5e5e5;
+    text-align: center;
+  }
+</style>

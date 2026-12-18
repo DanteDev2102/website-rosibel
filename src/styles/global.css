@@ -1,0 +1,150 @@
+:root {
+  --navy: #232b45;
+  --ink: #2b3040;
+  --cream: #ece8df;
+  --sand: #e2d2ae;
+  --dark: #2a3138;
+  --accent: #d9a066;
+  --blue: #2a82bd;
+  --container: min(100% - 2rem, 1200px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: var(--ink);
+  background: #fff;
+  line-height: 1.55;
+  overflow-x: hidden;
+  overflow-wrap: anywhere;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--navy);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.6em;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+}
+h2 {
+  font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+}
+h3 {
+  font-size: 1.15rem;
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+.container {
+  width: var(--container);
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: clamp(2.5rem, 7vw, 5rem);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  padding: 0.8rem 1.5rem;
+  border-radius: 14px;
+  background: var(--dark);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: transform 0.15s, background 0.15s;
+}
+.btn:hover,
+.btn:focus-visible {
+  background: #14181d;
+  transform: translateY(-2px);
+}
+.btn .arrow {
+  color: var(--accent);
+}
+
+.link-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--navy);
+  text-decoration: none;
+}
+.link-more span {
+  color: var(--accent);
+  font-size: 1.2rem;
+}
+.link-more:hover {
+  text-decoration: underline;
+}
+
+.page-banner {
+  position: relative;
+  margin-bottom: 3rem;
+}
+.page-banner > img {
+  width: 100%;
+  height: clamp(140px, 24vw, 280px);
+  object-fit: cover;
+}
+.page-banner .crumb {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  background: #fff;
+  border-radius: 18px 18px 0 0;
+  padding: 1rem 2.5rem 0.8rem;
+  text-align: center;
+  min-width: min(70%, 220px);
+}
+.page-banner .crumb h1 {
+  font-size: clamp(1.2rem, 3vw, 1.6rem);
+  margin: 0;
+}
+.page-banner .crumb small {
+  font-size: 0.75rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .btn {
+    transition: none;
+  }
+}

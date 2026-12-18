@@ -1,0 +1,161 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const pillars = [
+  { t: 'Estrategia', d: 'Son la base para medir resultados y conseguir objetivos, vamos a unir lo digital con lo presencial y crear realmente una conexión con el consumidor.' },
+  { t: 'Estandarización', d: 'Conciliar todo un proceso a pasos simples hara mas facil el trabajo para todo el equipo, entre más sencillo, mas rapido.' },
+  { t: 'Gestión', d: 'Un pack de contenido con la gestión diaria de tus redes sociales para que tengas tiempo para invertirlo, en otras cosas.' },
+];
+const cards = [
+  { img: 'card-ads.png', t: 'Campañas publicitarias', s: 'Marketing digital' },
+  { img: 'card-contenido.png', t: 'Producción de Contenido', s: 'Marketing digital' },
+  { img: 'card-marca.png', t: 'Dirección de Estrategia', s: 'Marketing digital' },
+  { img: 'card-operaciones.png', t: 'Dirección de Operaciones Digitales', s: 'Procesos comerciales' },
+];
+---
+
+<Layout title="Rosibel Cordero | Procesos Comerciales & Marketing Digital">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <h1>Procesos Comerciales &amp; Marketing Digital</h1>
+        <p>El mundo está lleno de productos y servicios, pero tú haces el cambio con la experiencia, calidad y sobre todo, <em><strong>la autenticidad.</strong></em></p>
+        <a class="btn" href="/servicios">Ver servicios <span class="arrow">→</span></a>
+      </div>
+      <img class="hero-img" src="/img/hero.png" alt="Rosibel Cordero" width="1121" height="622" />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container pillars">
+      {pillars.map((p) => (
+        <article>
+          <h3>{p.t}</h3>
+          <p>{p.d}</p>
+          <a class="link-more" href="/servicios">Quiero saber más <span>→</span></a>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section about">
+    <div class="container about-grid">
+      <div>
+        <h2>Las estrategias, ideas y planificación van juntas.</h2>
+        <p>Me dedico realmente a conseguir resultados, me enfoco en el trabajo en el equipo y la autenticidad de la marca.</p>
+        <p><strong>Espero podamos hablar de tus ideas.</strong></p>
+        <div class="phone">
+          <span class="phone-ico" aria-hidden="true">✆</span>
+          <div><strong>+58 4128633913</strong><br />Escríbeme vía WhatsApp</div>
+        </div>
+        <a class="btn" href="https://wa.me/584128633913">Hablemos ahora <span class="arrow">→</span></a>
+      </div>
+      <img src="/img/rosi-peace.png" alt="Rosibel sonriendo" width="345" height="631" loading="lazy" />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="center">
+        <h2>Qué puedo hacer por ti</h2>
+        <p>Me gusta conocer a profundidad tu marca para que tus clientes puedan ver la esencia y el impacto de tus productos.</p>
+      </div>
+      <div class="cards">
+        {cards.map((c) => (
+          <a class="card" href="/servicios">
+            <img src={`/img/${c.img}`} alt={c.t} loading="lazy" />
+            <strong>{c.t}</strong>
+            <small>{c.s}</small>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .hero {
+    background: var(--cream);
+    overflow: hidden;
+  }
+  .hero-grid {
+    display: grid;
+    gap: 1rem;
+    align-items: center;
+    padding-block: 2rem 0;
+  }
+  .hero-text p {
+    font-size: 1.1rem;
+    max-width: 32ch;
+  }
+  .hero-img {
+    width: min(100%, 640px);
+    justify-self: center;
+  }
+  .pillars {
+    display: grid;
+    gap: 2.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    text-align: center;
+  }
+  .about-grid {
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+  }
+  .about-grid > img {
+    width: min(100%, 340px);
+    justify-self: center;
+  }
+  .phone {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-block: 1.5rem;
+  }
+  .phone-ico {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--blue);
+    color: #fff;
+    font-size: 1.6rem;
+  }
+  .center {
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto 2.5rem;
+  }
+  .cards {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  }
+  .card {
+    text-decoration: none;
+    display: grid;
+    gap: 0.4rem;
+  }
+  .card img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+  .card small {
+    color: #666;
+  }
+  @media (min-width: 768px) {
+    .hero-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .hero-text {
+      padding-bottom: 3rem;
+    }
+    .about-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

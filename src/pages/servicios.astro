@@ -1,0 +1,109 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const items = [
+  { t: 'Plataformas', d: 'Las redes sociales son amplias y la manera de comunicarse entre ellas igual, encontramos las adecuadas y nos unimos a su algoritmo' },
+  { t: 'Contenido estrategico', d: 'Encontrar que tu marca hable por ti, educando, divirtiendo y vendiendo. Todo con una linea de comunicacion orientada a objetivos.' },
+  { t: 'Estandarizacion', d: 'Las rutinas lejos de ser malas, atraen calma en la mente, lo ideal es que tus procesos y los mios esten alineados para trabajar en orden.' },
+  { t: 'Medicion de resultados', d: 'Al estar trabajando en un proyecto, lo más importante es saber qué significa el éxito para la marca, cómo identificaremos las fallas y, por consecuencia, cómo mejoraremos.' },
+  { t: 'Reuniones', d: 'Pocas pero eficaces con un orden claro. Alineamos, coordinamos y finiquitamos. Me adapto a ti, rapidas o lentas, todas me gustan :).' },
+  { t: 'Coherencia', d: 'Esto parece sencillo en la teoria y dificil en la practica. Tu marca debe tener coherencia en el interior y exterior.' },
+];
+const steps = [
+  { n: '01', ico: 'ico-casete.png', img: 'paso1-reunion.png', t: 'Nos conocemos e ideamos', d: 'Para solicitar uno de mis servicios, primero tendremos una reunion para hablar de tu negocio y mi forma de trabajar contigo, buscare la solucion ideal para ti.' },
+  { n: '02', ico: 'ico-mariposa.png', img: 'paso2-ajedrez.png', t: 'Organizamos', d: 'La estrategia, contenido o lo que haremos para tu marca necesita un enfoque, planificacion y plataformas, todo eso lo organizare para ti y te enviare lineamientos que esten acomodados a tu modelo de negocio y comodidad.' },
+  { n: '03', ico: 'ico-musica.png', img: 'paso3-claqueta.png', t: 'Luz, camara y accion', d: 'Hacemos que suceda todo, seguimos y alineamos la planificacion, en esta parte, es donde aveces lo planificado no sucede, pero no pasa nada, es justo lo que debe pasar, el objetivo es adaptarse contra viento y marea.' },
+  { n: '04', ico: 'ico-estrellas.png', img: 'paso4-datos.png', t: 'Medimos y mejoramos', d: 'Te mostrare que funciono, que no, que podemos mejorar y lo mas importante, lo que haremos en el siguiente paso.' },
+];
+---
+
+<Layout title="Servicios | Rosibel Cordero">
+  <div class="page-banner">
+    <img src="/img/banner-servicios.png" alt="" />
+    <div class="crumb"><h1>Servicios</h1><small>Home / Servicios</small></div>
+  </div>
+
+  <section class="section">
+    <div class="container grid">
+      {items.map((i) => (
+        <article>
+          <h3>{i.t}</h3>
+          <p>{i.d}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="how">
+    <div class="container">
+      <div class="head">
+        <h2>¿Cómo hacemos que ocurra?</h2>
+        <p>Las ideas, metas y cualquier acontecimiento.</p>
+      </div>
+      {steps.map((s, i) => (
+        <div class={`step ${i % 2 ? 'flip' : ''}`}>
+          <img class="photo" src={`/img/${s.img}`} alt="" loading="lazy" />
+          <div class="txt">
+            <span class="num">{s.n}</span>
+            <img class="ico" src={`/img/${s.ico}`} alt="" loading="lazy" />
+            <h3>{s.t}</h3>
+            <p>{s.d}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .grid {
+    display: grid;
+    gap: 2.5rem 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    text-align: center;
+  }
+  .how {
+    background: var(--sand);
+    padding-block: clamp(2.5rem, 7vw, 5rem);
+  }
+  .head {
+    text-align: center;
+    margin-bottom: 2.5rem;
+  }
+  .step {
+    display: grid;
+    gap: 1.5rem;
+    align-items: center;
+    margin-bottom: 3rem;
+  }
+  .photo {
+    width: min(100%, 320px);
+    justify-self: center;
+    border-radius: 10px;
+  }
+  .txt {
+    position: relative;
+    max-width: 440px;
+  }
+  .num {
+    font-size: 3rem;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1;
+  }
+  .ico {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+    margin-block: 0.5rem;
+  }
+  @media (min-width: 768px) {
+    .step {
+      grid-template-columns: 1fr 1fr;
+      justify-items: center;
+    }
+    .step.flip .photo {
+      order: 2;
+    }
+  }
+</style>

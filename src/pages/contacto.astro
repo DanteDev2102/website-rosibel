@@ -1,0 +1,72 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Contacto | Rosibel Cordero">
+  <div class="page-banner">
+    <img src="/img/banner-contacto.png" alt="" />
+    <div class="crumb"><h1>Contacto</h1><small>Home / Contacto</small></div>
+  </div>
+
+  <section class="section">
+    <div class="container wrap">
+      <div>
+        <h2>Me encantaría conocerte, muy seriamente, amo los proyectos, hablemos:</h2>
+        <ul class="info">
+          <li><a href="mailto:rosibelcordero60@gmail.com">rosibelcordero60@gmail.com</a></li>
+          <li><a href="https://wa.me/584128633913">+58 412-8633913</a></li>
+          <li><a href="https://www.rosibelcordero.com">www.rosibelcordero.com</a></li>
+        </ul>
+      </div>
+      <form id="contact" action="mailto:rosibelcordero60@gmail.com" method="post" enctype="text/plain">
+        <label for="msg">Mensaje</label>
+        <textarea id="msg" name="mensaje" rows="6" placeholder="Hola rosi, me llamo..." required></textarea>
+        <button class="btn" type="submit">Enviar</button>
+      </form>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .wrap {
+    display: grid;
+    gap: 2.5rem;
+    align-items: start;
+  }
+  .info {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0.5rem;
+  }
+  .info a {
+    text-decoration: none;
+    font-weight: 600;
+  }
+  form {
+    display: grid;
+    gap: 0.8rem;
+    justify-items: start;
+  }
+  label {
+    font-weight: 600;
+  }
+  textarea {
+    width: 100%;
+    padding: 0.9rem;
+    font: inherit;
+    border: 1px solid #c9c9c9;
+    border-radius: 12px;
+    resize: vertical;
+  }
+  button {
+    border: 0;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  @media (min-width: 768px) {
+    .wrap {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>
