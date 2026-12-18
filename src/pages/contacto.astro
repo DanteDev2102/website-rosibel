@@ -30,6 +30,7 @@ import Layout from '../layouts/Layout.astro';
         <textarea id="msg" name="mensaje" rows="5" placeholder="Hola Rosi, me llamo..." maxlength="1000" required></textarea>
         <input class="hp" type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true" />
         <p id="error" class="error" role="alert" hidden></p>
+        <p id="ok" class="success" role="status" hidden></p>
         <button class="btn" type="submit">Enviar</button>
       </form>
     </div>
@@ -40,6 +41,7 @@ import Layout from '../layouts/Layout.astro';
   const form = document.getElementById('contact') as HTMLFormElement;
   const err = document.getElementById('error') as HTMLElement;
   const btn = form.querySelector('button') as HTMLButtonElement;
+  const ok = document.getElementById('ok') as HTMLElement;
 
   // Elimina caracteres de control y etiquetas/símbolos peligrosos, y colapsa espacios.
   const clean = (t: string, multiline = false) =>
@@ -60,9 +62,42 @@ import Layout from '../layouts/Layout.astro';
     alert(m);
   };
 
+  const ENDPOINT = import.meta.env.PUBLIC_CONTACT_ENDPOINT as string | undefined;
+
+  async function send(d: Record<string, string>) {
+    if (!ENDPOINT) {
+      // Respaldo mientras no haya Worker configurado: abre el correo del visitante.
+      const lines = [`Nombre: ${d.nombre || '-'}`, `Correo: ${d.correo || '-'}`, `Teléfono: ${d.telefono || '-'}`, '', d.mensaje];
+      const subject = 'Contacto desde la web' + (d.nombre ? ' - ' + d.nombre : '');
+      window.location.href = `mailto:rosibelcordero60@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
+      return;
+    }
+    btn.disabled = true;
+    const label = btn.textContent;
+    btn.textContent = 'Enviando…';
+    try {
+      const res = await fetch(ENDPOINT as string, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(d),
+      });
+      const out = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(out.error || 'Error');
+      form.reset();
+      ok.hidden = false;
+      ok.textContent = '¡Mensaje enviado! Te responderé muy pronto.';
+    } catch (e) {
+      fail((e as Error).message && (e as Error).message !== 'Failed to fetch' ? (e as Error).message : 'No se pudo enviar el mensaje. Inténtalo de nuevo o escríbeme por WhatsApp.');
+    } finally {
+      btn.textContent = label;
+      setTimeout(() => (btn.disabled = false), 4000);
+    }
+  }
+
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     err.hidden = true;
+    ok.hidden = true;
     const get = (n: string) => (form.elements.namedItem(n) as HTMLInputElement).value;
     if (get('web')) return; // honeypot: los bots lo rellenan
     const nombre = clean(get('nombre'));
@@ -76,11 +111,7 @@ import Layout from '../layouts/Layout.astro';
     if (telefono && (!PHONE_RE.test(telefono) || telefono.replace(/\D/g, '').length < 7)) return fail('El teléfono no es válido. Usa solo números, espacios, + ( ) y guiones.');
     if (mensaje.length < 5) return fail('Escribe tu mensaje.');
 
-    btn.disabled = true;
-    setTimeout(() => (btn.disabled = false), 4000);
-    const lines = [`Nombre: ${nombre || '-'}`, `Correo: ${correo || '-'}`, `Teléfono: ${telefono || '-'}`, '', mensaje];
-    const subject = 'Contacto desde la web' + (nombre ? ' - ' + nombre : '');
-    window.location.href = `mailto:rosibelcordero60@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
+    send({ nombre, correo, telefono, mensaje, web: get('web') });
   });
 </script>
 
@@ -124,6 +155,11 @@ import Layout from '../layouts/Layout.astro';
     width: 1px;
     height: 1px;
     opacity: 0;
+  }
+  .success {
+    margin: 0;
+    color: #166534;
+    font-weight: 600;
   }
   .error {
     margin: 0;

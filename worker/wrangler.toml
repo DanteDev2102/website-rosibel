@@ -1,0 +1,15 @@
+name = "rosibel-contacto"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+
+[vars]
+# Destinatario del formulario
+TO_EMAIL = "rosibelcordero60@gmail.com"
+# Remitente. Con onboarding@resend.dev Resend solo entrega al correo dueño de la cuenta de Resend.
+# Para enviar a cualquier destinatario, verifica un dominio en Resend y usa p. ej. "Web Rosi <contacto@tudominio.com>".
+FROM_EMAIL = "Web Rosi <onboarding@resend.dev>"
+# Orígenes permitidos (separados por coma)
+ALLOWED_ORIGINS = "https://dantedev2102.github.io,http://localhost:4321"
+
+# La API key NO va aquí. Se guarda como secreto:
+#   npx wrangler secret put RESEND_API_KEY

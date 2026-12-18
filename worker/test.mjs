@@ -1,0 +1,13 @@
+import worker, { validate } from './src/index.js';
+const env = { RESEND_API_KEY: 'x', TO_EMAIL: 'to@x.com', FROM_EMAIL: 'f@x.com', ALLOWED_ORIGINS: 'https://dantedev2102.github.io' };
+let sent;
+globalThis.fetch = async (u, o) => { sent = { u, body: JSON.parse(o.body), auth: o.headers.Authorization }; return new Response('{}', { status: 200 }); };
+const req = (body, origin = 'https://dantedev2102.github.io') => worker.fetch(new Request('https://w.dev/', { method: 'POST', headers: { Origin: origin, 'Content-Type': 'application/json' }, body: JSON.stringify(body) }), env);
+const t = [];
+t.push(['sin contacto', (await req({ mensaje: 'hola mundo' })).status === 400]);
+t.push(['correo malo', (await req({ correo: 'a@b', mensaje: 'hola mundo' })).status === 400]);
+t.push(['origen malo', (await req({ correo: 'a@b.com', mensaje: 'hola mundo' }, 'https://evil.com')).status === 403]);
+t.push(['honeypot', (await req({ web: 'x', correo: 'a@b.com', mensaje: 'hola mundo' })).status === 200 && !sent]);
+const r = await req({ nombre: 'Ana <b>', correo: 'ANA@x.com', mensaje: '<script>alert(1)</script> hola' });
+t.push(['ok', r.status === 200 && sent.body.to[0] === 'to@x.com' && sent.body.reply_to === 'ana@x.com' && !sent.body.html.includes('<script>') && sent.auth === 'Bearer x']);
+for (const [n, ok] of t) console.log(ok ? 'PASS' : 'FAIL', n);
