@@ -11,7 +11,7 @@ const { title, description = 'Rosibel Cordero — Procesos comerciales y marketi
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang="es" class="no-js">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -20,6 +20,7 @@ const { title, description = 'Rosibel Cordero — Procesos comerciales y marketi
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;0,700;1,600&display=swap" rel="stylesheet" />
+    <script is:inline>document.documentElement.className = "js";</script>
     <title>{title}</title>
   </head>
   <body>
@@ -28,3 +29,33 @@ const { title, description = 'Rosibel Cordero — Procesos comerciales y marketi
     <Footer />
   </body>
 </html>
+
+<script>
+  const groups: [string, string?][] = [
+    ['main section h2, main section > .container > .head, main .center'],
+    ['.pillars article, .cards .card, .grid article, .info li'],
+    ['.about-grid > div', 'left'],
+    ['.about-grid > img', 'right'],
+    ['.row > div', 'left'],
+    ['.row > img', 'right'],
+    ['.step .photo', 'left'],
+    ['.step .txt', 'right'],
+    ['.quote, .wrap > *, .footer .grid > div'],
+  ];
+  const els: HTMLElement[] = [];
+  groups.forEach(([sel, dir]) => {
+    document.querySelectorAll<HTMLElement>(sel).forEach((el, i) => {
+      el.classList.add('reveal');
+      if (dir) el.classList.add(dir);
+      el.style.setProperty('--d', `${(i % 4) * 0.1}s`);
+      els.push(el);
+    });
+  });
+  const io = new IntersectionObserver(
+    (entries) => entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('in-view'); io.unobserve(e.target); }
+    }),
+    { threshold: 0.15, rootMargin: '0px 0px -40px 0px' }
+  );
+  els.forEach((el) => io.observe(el));
+</script>

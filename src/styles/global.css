@@ -148,3 +148,71 @@ p {
     transition: none;
   }
 }
+
+/* ---------- Animaciones ---------- */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes slide-in-right {
+  from { opacity: 0; transform: translateX(60px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgb(42 130 189 / 0.5); }
+  100% { box-shadow: 0 0 0 18px rgb(42 130 189 / 0); }
+}
+@keyframes page-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+body { animation: page-in 0.5s ease both; }
+
+/* Entrada del hero */
+.hero-text > * { animation: fade-up 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.hero-text > :nth-child(2) { animation-delay: 0.15s; }
+.hero-text > :nth-child(3) { animation-delay: 0.3s; }
+.hero-img { animation: slide-in-right 1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s both, float 6s ease-in-out 1.4s infinite; }
+.phone-ico { animation: pulse-ring 2s ease-out infinite; }
+
+/* Aparición al hacer scroll (solo con JS activo) */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--d, 0s);
+}
+.js .reveal.left { transform: translateX(-40px); }
+.js .reveal.right { transform: translateX(40px); }
+.js .reveal.in-view { opacity: 1; transform: none; }
+
+/* Interacciones */
+.btn .arrow, .link-more span { display: inline-block; transition: transform 0.2s; }
+.btn:hover .arrow, .link-more:hover span { transform: translateX(6px); }
+.card img { transition: transform 0.4s ease, box-shadow 0.4s ease; border-radius: 12px; }
+.card:hover img { transform: scale(1.04) rotate(-0.5deg); box-shadow: 0 16px 32px rgb(0 0 0 / 0.15); }
+.step .photo { transition: transform 0.4s ease; }
+.step:hover .photo { transform: rotate(-3deg) scale(1.03); }
+.step .ico { transition: transform 0.5s ease; }
+.step:hover .ico { transform: rotate(12deg) scale(1.15); }
+.pillars article { transition: transform 0.3s ease; }
+.pillars article:hover { transform: translateY(-6px); }
+@keyframes crumb-in {
+  from { opacity: 0; transform: translate(-50%, 24px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+.page-banner .crumb { animation: crumb-in 0.7s ease 0.2s both; }
+.js .pillars article.in-view:hover { transform: translateY(-6px); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .js .reveal { opacity: 1; transform: none; }
+}
