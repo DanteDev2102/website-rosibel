@@ -75,6 +75,7 @@ const cards = [
 
 <style>
   .hero {
+    --hero-w: min(64vw, 980px);
     background: #eee9df;
     overflow: hidden;
   }
@@ -162,17 +163,28 @@ const cards = [
     color: #666;
   }
   @media (min-width: 768px) {
+    .hero {
+      position: relative;
+    }
     .hero-grid {
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1fr;
+      min-height: calc(var(--hero-w) * 622 / 1121);
+      align-items: center;
     }
     .hero-text {
-      padding-bottom: 3rem;
+      max-width: 46%;
+      padding-bottom: 0;
     }
+    /* la foto se ancla al borde derecho de la pantalla completa */
     .hero-img {
-      width: 125%;
+      position: absolute;
+      right: 0;
+      bottom: -16px;
+      width: var(--hero-w);
       max-width: none;
-      margin: 0 0 -16px -22%;
-      justify-self: start;
+      margin: 0;
+      -webkit-mask-image: linear-gradient(to right, transparent 0, #000 22%), linear-gradient(to bottom, transparent 0, #000 14%);
+      mask-image: linear-gradient(to right, transparent 0, #000 22%), linear-gradient(to bottom, transparent 0, #000 14%);
     }
     .about-grid {
       grid-template-columns: 1fr 1fr;
