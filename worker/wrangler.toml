@@ -9,7 +9,7 @@ TO_EMAIL = "rosibelcordero60@gmail.com"
 # Para enviar a cualquier destinatario, verifica un dominio en Resend y usa p. ej. "Web Rosi <contacto@tudominio.com>".
 FROM_EMAIL = "Web Rosi <onboarding@resend.dev>"
 # Orígenes permitidos (separados por coma)
-ALLOWED_ORIGINS = "https://dantedev2102.github.io,http://localhost:4321"
+ALLOWED_ORIGINS = "https://rosibelcordero.com,https://www.rosibelcordero.com,https://dantedev2102.github.io,http://localhost:4321"
 
 # La API key NO va aquí. Se guarda como secreto:
 #   npx wrangler secret put RESEND_API_KEY
