@@ -7,6 +7,13 @@ const pillars = [
   { t: 'Estandarización', d: 'Conciliar todo un proceso a pasos simples hará más fácil el trabajo para todo el equipo, entre más sencillo, más rápido.' },
   { t: 'Gestión', d: 'Un pack de contenido con la gestión diaria de tus redes sociales para que tengas tiempo para invertirlo en otras cosas.' },
 ];
+const clients = [
+  { img: 'logo-jcms.webp', name: 'Uniformes JCMS', w: 1080, h: 274 },
+  { img: 'logo-camu.webp', name: 'Camú Home', w: 881, h: 437 },
+  { img: 'logo-alcha-plast.webp', name: 'Alcha Plast', w: 535, h: 787 },
+  { img: 'logo-hospital-internacional.webp', name: 'Hospital Internacional Barquisimeto', w: 485, h: 699 },
+  { img: 'logo-vida-consciente.webp', name: '+Vida Consciente', w: 618, h: 765 },
+];
 const cards = [
   { img: 'card-ads.webp', t: 'Campañas publicitarias', s: 'Marketing digital' },
   { img: 'card-contenido.webp', t: 'Producción de Contenido', s: 'Marketing digital' },
@@ -24,6 +31,20 @@ const cards = [
         <a class="btn" href={url('/servicios')}>Ver servicios <span class="arrow">→</span></a>
       </div>
       <img class="hero-img" src={url('/img/hero.webp')} alt="Rosibel Cordero" width="2000" height="1125" />
+    </div>
+  </section>
+
+  <section class="clients" aria-labelledby="clients-title">
+    <div class="container">
+      <h2 id="clients-title">He colaborado con:</h2>
+      <ul class="clients-list">
+        {clients.map((c) => (
+          <li>
+            <img src={url(`/img/${c.img}`)} alt={c.name} width={c.w} height={c.h} loading="lazy" />
+          </li>
+        ))}
+      </ul>
+      <div class="clients-line" aria-hidden="true"></div>
     </div>
   </section>
 
@@ -75,6 +96,43 @@ const cards = [
 </Layout>
 
 <style>
+  .clients {
+    padding-block: clamp(2rem, 5vw, 3.5rem) 0;
+    text-align: center;
+  }
+  .clients h2 {
+    color: #0b2f9a;
+    font-size: clamp(1.2rem, 2.6vw, 1.6rem);
+    margin-bottom: 1.5rem;
+  }
+  .clients-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem clamp(1.5rem, 5vw, 4rem);
+  }
+  .clients-list li {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .clients-list img {
+    width: auto;
+    height: auto;
+    max-height: clamp(84px, 11vw, 130px);
+    max-width: clamp(110px, 14vw, 190px);
+    object-fit: contain;
+  }
+  .clients-line {
+    height: 9px;
+    margin-top: 2rem;
+    background: #0b2f9a;
+    clip-path: polygon(0 50%, 1% 0, 99% 0, 100% 50%, 99% 100%, 1% 100%);
+  }
   .hero {
     --hero-w: min(64vw, 980px);
     background: #eee9df;
